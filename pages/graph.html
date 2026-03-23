@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph – DataViz</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div id="mobile-block">
+        <h2>Please open this tool on a laptop.</h2>
+        <p>The interactive visualizations are optimized for larger screens.</p>
+    </div>
+    <nav>
+        <div class="container nav-content">
+            <a href="../index.html" class="logo"><div class="logo-dot"></div>DataViz</a>
+            <div class="nav-links"><a href="../index.html#structures">Structures</a></div>
+        </div>
+    </nav>
+    <div class="visualizer-layout">
+        <aside class="sidebar">
+            <h2 class="mb-2">Graph</h2>
+            <div class="controls">
+                <div style="font-size: 0.7rem; color: var(--text-muted); margin-bottom: 1rem;">Click empty space: Node<br>Drag node: Move</div>
+                <button class="btn-action" id="btnGraphBFS">Run BFS</button>
+                <button class="btn-secondary" id="btnGraphDFS">Run DFS</button>
+                <button class="btn-secondary" id="btnRandom">Random</button>
+                <button class="btn-secondary" id="btnGraphReset">Reset</button>
+            </div>
+            <div class="complexity-box">
+                <h4>Complexity</h4>
+                <table class="complexity-table">
+                    <tr><td>BFS</td><td>O(V+E)</td></tr>
+                    <tr><td>DFS</td><td>O(V+E)</td></tr>
+                </table>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="canvas-container"><canvas id="mainCanvas"></canvas></div>
+        </main>
+    </div>
+    <div id="toast" class="toast"><span id="toastMessage"></span></div>
+    <script src="../js/engine.js"></script><script src="../js/visualizers/graph.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            engine.init('mainCanvas');
+            graphVisualizer.init();
+        });
+    </script>
+</body>
+</html>

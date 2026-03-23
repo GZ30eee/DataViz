@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataViz – Minimal Data Structures Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Laptop Only Guard -->
+    <div id="mobile-block">
+        <h2>Please open this tool on a laptop.</h2>
+        <p>The interactive visualizations are optimized for larger screens.</p>
+    </div>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-dot"></div>
+                DataViz
+            </a>
+            <div class="nav-links">
+                <a href="#structures">Structures</a>
+                <a href="#">Github</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Understand data<br>through visualization.</h1>
+            <p>An interactive tool designed to simplify fundamental data structures through minimal visual models.</p>
+        </div>
+    </header>
+
+    <main class="container" id="structures">
+        <div class="ds-list">
+            <div class="ds-item">
+                <h3>Array</h3>
+                <p>Contiguous memory collection identified by index.</p>
+                <a href="pages/array.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Linked List</h3>
+                <p>Linear collection of nodes with pointer references.</p>
+                <a href="pages/linkedlist.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Stack</h3>
+                <p>LIFO collection with top-only access.</p>
+                <a href="pages/stack.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Queue</h3>
+                <p>FIFO collection with front and rear pointers.</p>
+                <a href="pages/queue.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>BST</h3>
+                <p>Hierarchical tree with efficient logarithmic search.</p>
+                <a href="pages/bst.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Heap</h3>
+                <p>Tree structure satisfying the heap order property.</p>
+                <a href="pages/heap.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Hash Table</h3>
+                <p>Fast mapping via hashing and collision resolution.</p>
+                <a href="pages/hashtable.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Graph</h3>
+                <p>Complex relationships modeled through nodes and edges.</p>
+                <a href="pages/graph.html" class="btn-minimal">Visualize →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer style="padding: 6rem 0; border-top: 1px solid var(--border); margin-top: 6rem;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;">
+            <p>&copy; 2026 DataViz Minimal.</p>
+            <div style="display: flex; gap: 3rem;">
+                <a href="#">Github</a>
+                <a href="#">Docs</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
