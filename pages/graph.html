@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Graph Data Structure Visualizer - BFS, DFS, and interactive editing.">
+    <title>Graph – DataViz</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* additional graph-specific styles */
+        .sidebar h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .status-bar {
+            margin-top: 1.5rem;
+            padding: 1rem 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            min-height: 3.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .status-bar .label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+        .status-bar .msg {
+            font-weight: 400;
+            word-break: break-word;
+        }
+        .status-bar .size-badge {
+            margin-left: auto;
+            background: var(--border);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted);
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+        .action-row .btn-secondary {
+            padding: 0.6rem 0.4rem;
+            font-size: 0.7rem;
+        }
+
+        .playback-controls .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+        .playback-controls .btn-group .btn-secondary {
+            flex: 1;
+            padding: 0.6rem;
+            font-size: 0.7rem;
+        }
+        .playback-controls .btn-group .btn-action {
+            flex: 2;
+            padding: 0.6rem;
+            font-size: 0.7rem;
+        }
+
+        .complexity-box {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+        }
+        .complexity-box h4 {
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+        .complexity-table td {
+            padding: 0.3rem 0;
+            font-size: 0.75rem;
+        }
+
+        .canvas-container {
+            background: var(--surface);
+            border-radius: 0;
+            transition: background var(--transition);
+            cursor: default;
+        }
+        .canvas-container.edge-mode {
+            cursor: crosshair;
+        }
+
+        .hint {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .toast {
+            background: var(--primary);
+            color: #fff;
+        }
+        .toast.error {
+            background: #d32f2f;
+        }
+        .toast.success {
+            background: #2e7d32;
+        }
+        .toast.info {
+            background: var(--primary);
+        }
+
+        .mode-indicator {
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: inline-block;
+            background: var(--surface);
+            color: var(--text-muted);
+        }
+        .mode-indicator.active {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .visualizer-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 2rem;
+            }
+            .main-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── MOBILE GUARD ─── -->
+    <div id="mobile-block">
+        <h2>Please open this tool on a laptop.</h2>
+        <p>The interactive visualizations are optimized for larger screens.</p>
+    </div>
+
+    <!-- ─── NAV ─── -->
+    <nav>
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <div class="logo-dot"></div>
+                DataViz
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#structures">Structures</a>
+                <button id="themeToggle" style="margin-left:1rem;">🌙 Dark</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── LAYOUT ─── -->
+    <div class="visualizer-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>Graph</h2>
+
+            <div class="controls">
+
+                <!-- Mode selector -->
+                <div class="control-group">
+                    <label>Interaction Mode</label>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <button class="btn-secondary" id="modeSelect" style="flex:1;padding:0.5rem;">Select</button>
+                        <button class="btn-secondary" id="modeEdge" style="flex:1;padding:0.5rem;">➕ Edge</button>
+                        <button class="btn-secondary" id="modeDelete" style="flex:1;padding:0.5rem;">🗑 Delete</button>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.3rem;">
+                        <span class="mode-indicator" id="modeIndicator">Select</span>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="action-row">
+                    <button class="btn-action" id="btnGraphBFS">Run BFS</button>
+                    <button class="btn-secondary" id="btnGraphDFS">Run DFS</button>
+                    <button class="btn-secondary" id="btnRandom">Random</button>
+                    <button class="btn-secondary" id="btnGraphClear">Clear</button>
+                    <button class="btn-secondary" id="btnGraphReset" style="grid-column: span 2; border-style:dashed;">Reset</button>
+                </div>
+
+                <!-- Playback controls for traversal steps -->
+                <div class="playback-controls" style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+                    <div class="control-group">
+                        <label for="animSpeed">Animation Speed</label>
+                        <input type="range" id="animSpeed" min="200" max="2000" value="800" style="padding:0;cursor:pointer;" />
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-secondary" id="btnStepBack">⏮</button>
+                        <button class="btn-action" id="btnPlayPause">Play</button>
+                        <button class="btn-secondary" id="btnStepForward">⏭</button>
+                    </div>
+                </div>
+
+                <!-- Status bar -->
+                <div class="status-bar" id="statusBar">
+                    <span class="label">Status</span>
+                    <span class="msg" id="statusMsg">Ready</span>
+                    <span class="size-badge" id="sizeBadge">V: 0 | E: 0</span>
+                </div>
+
+                <!-- Complexity -->
+                <div class="complexity-box">
+                    <h4>Complexity</h4>
+                    <table class="complexity-table">
+                        <tr><td>BFS</td><td>O(V+E)</td></tr>
+                        <tr><td>DFS</td><td>O(V+E)</td></tr>
+                    </table>
+                </div>
+                <div class="hint">💡 Click <strong>Select</strong> to drag nodes. <strong>Edge</strong> mode: click two nodes to connect.</div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="canvas-container" id="graphContainer">
+                <canvas id="mainCanvas"></canvas>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ─── TOAST ─── -->
+    <div id="toast" class="toast"><span id="toastMessage"></span></div>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script src="../js/engine.js"></script>
+    <script src="../js/visualizers/graph.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            engine.init('mainCanvas');
+            graphVisualizer.init();
+        });
+    </script>
+</body>
+</html>
