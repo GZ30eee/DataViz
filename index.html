@@ -19,14 +19,13 @@
 
     <nav>
         <div class="container nav-content">
-            <a href="/index.html" class="logo">
+            <a href="index.html" class="logo">
                 <div class="logo-dot"></div>
                 DataViz
             </a>
             <div class="nav-links">
-                <a href="/index.html#structures">Structures</a>
-                <a href="/pages/github.html">Github</a>
-                <!-- <button id="themeToggle" style="margin-left: 1rem;">🌙 Dark</button> -->
+                <a href="index.html#structures">Structures</a>
+                <button id="themeToggle" style="margin-left: 1rem;">🌙 Dark</button>
             </div>
         </div>
     </nav>
@@ -43,45 +42,88 @@
             <input type="text" id="dsSearch" placeholder="Search data structures..." style="width: 100%; max-width: 400px; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 1rem; background: var(--surface); color: var(--text-main);">
         </div>
         <div class="ds-list">
+            <!-- ===== ORIGINAL 8 ===== -->
             <div class="ds-item">
                 <h3>Array</h3>
                 <p>Contiguous memory collection identified by index.</p>
-                <a href="./pages/array.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/array.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>Linked List</h3>
                 <p>Linear collection of nodes with pointer references.</p>
-                <a href="./pages/linked-list.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/linked-list.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>Stack</h3>
                 <p>LIFO collection with top-only access.</p>
-                <a href="./pages/stack.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/stack.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>Queue</h3>
                 <p>FIFO collection with front and rear pointers.</p>
-                <a href="./pages/queue.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/queue.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>BST</h3>
                 <p>Hierarchical tree with efficient logarithmic search.</p>
-                <a href="./pages/binary-search-tree.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/binary-search-tree.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>Heap</h3>
                 <p>Tree structure satisfying the heap order property.</p>
-                <a href="./pages/heap.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/heap.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>Hash Table</h3>
                 <p>Fast mapping via hashing and collision resolution.</p>
-                <a href="./pages/hash-table.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/hash-table.html" class="btn-minimal">Visualize →</a>
             </div>
             <div class="ds-item">
                 <h3>Graph</h3>
                 <p>Complex relationships modeled through nodes and edges.</p>
-                <a href="./pages/graph.html" class="btn-minimal">Visualize →</a>
+                <a href="pages/graph.html" class="btn-minimal">Visualize →</a>
+            </div>
+
+            <!-- ===== NEW 8 ===== -->
+            <div class="ds-item">
+                <h3>Trie</h3>
+                <p>Prefix tree optimized for rapid string retrieval and matching.</p>
+                <a href="pages/trie.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>AVL Tree</h3>
+                <p>Self-balancing BST maintaining logarithmic height via rotations.</p>
+                <a href="pages/self-balancing-bst.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Disjoint Set</h3>
+                <p>Partitioned subsets supporting rapid union and find operations.</p>
+                <a href="pages/disjoint-set.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>B-Tree</h3>
+                <p>Balanced search tree optimized for block-based storage systems.</p>
+                <a href="pages/b-tree.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Segment Tree</h3>
+                <p>Tree structure enabling efficient range queries and updates.</p>
+                <a href="pages/segment-tree.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Skip List</h3>
+                <p>Multi-layered probabilistic linked list for fast search.</p>
+                <a href="pages/skip-list.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>Bloom Filter</h3>
+                <p>Space-efficient probabilistic structure for set membership testing.</p>
+                <a href="pages/bloom-filter.html" class="btn-minimal">Visualize →</a>
+            </div>
+            <div class="ds-item">
+                <h3>LRU Cache</h3>
+                <p>Fixed-capacity collection evicting the least recently used items.</p>
+                <a href="pages/lru-cache.html" class="btn-minimal">Visualize →</a>
             </div>
         </div>
     </main>
@@ -89,13 +131,9 @@
     <footer style="padding: 6rem 0; border-top: 1px solid var(--border); margin-top: 6rem;">
         <div class="container" style="display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;">
             <p>&copy; 2026 DataViz Minimal.</p>
-            <!-- <div style="display: flex; gap: 3rem;">
-                <a href="./pages/github.html">Github</a>
-                <a href="./pages/docs.html">Docs</a>
-            </div> -->
         </div>
     </footer>
 
-    <script src="./js/core/main.js"></script>
+    <script src="js/core/main.js"></script>
 </body>
 </html>
