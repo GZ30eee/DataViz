@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skip List Visualizer - Multi-layered probabilistic linked list.">
+    <title>Skip List – DataViz</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sidebar h2 { font-size: 1.6rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 2rem; }
+        .status-bar {
+            margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--surface);
+            border: 1px solid var(--border); font-size: 0.8rem; min-height: 3.2rem;
+            display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+        }
+        .status-bar .label { color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.6rem; font-weight: 600; }
+        .status-bar .msg { font-weight: 400; word-break: break-word; }
+        .status-bar .size-badge { margin-left: auto; background: var(--border); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 500; font-family: 'JetBrains Mono', monospace; color: var(--text-muted); }
+        .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .action-row .btn-secondary { padding: 0.6rem 0.4rem; font-size: 0.7rem; }
+        .playback-controls .btn-group { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+        .playback-controls .btn-group .btn-secondary { flex: 1; padding: 0.6rem; font-size: 0.7rem; }
+        .playback-controls .btn-group .btn-action { flex: 2; padding: 0.6rem; font-size: 0.7rem; }
+        .complexity-box { margin-top: 2rem; padding-top: 1.5rem; }
+        .complexity-box h4 { font-size: 0.6rem; letter-spacing: 0.12em; margin-bottom: 1rem; color: var(--text-muted); }
+        .complexity-table td { padding: 0.3rem 0; font-size: 0.75rem; }
+        .canvas-container { background: var(--surface); border-radius: 0; transition: background var(--transition); }
+        .hint { font-size: 0.65rem; color: var(--text-muted); margin-top: 0.2rem; }
+        .toast { background: var(--primary); color: #fff; }
+        .toast.error { background: #d32f2f; }
+        .toast.success { background: #2e7d32; }
+        .toast.info { background: var(--primary); }
+        @media (max-width: 1024px) {
+            .visualizer-layout { grid-template-columns: 1fr; }
+            .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem; }
+            .main-content { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="mobile-block">
+        <h2>Please open this tool on a laptop.</h2>
+        <p>The interactive visualizations are optimized for larger screens.</p>
+    </div>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="../index.html" class="logo">
+                <div class="logo-dot"></div>
+                DataViz
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#structures">Structures</a>
+                <button id="themeToggle" style="margin-left:1rem;">🌙 Dark</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="visualizer-layout">
+        <aside class="sidebar">
+            <h2>Skip List</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="skipVal">Value</label>
+                    <input type="number" id="skipVal" placeholder="e.g. 42" />
+                </div>
+
+                <div class="action-row">
+                    <button class="btn-action" id="btnSkipInsert">Insert</button>
+                    <button class="btn-secondary" id="btnSkipSearch">Search</button>
+                    <button class="btn-secondary" id="btnSkipDelete">Delete</button>
+                    <button class="btn-secondary" id="btnRandom">Random</button>
+                    <button class="btn-secondary" id="btnSkipReset" style="grid-column: span 2; border-style:dashed;">Reset</button>
+                </div>
+
+                <div class="playback-controls" style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+                    <div class="control-group">
+                        <label for="animSpeed">Animation Speed</label>
+                        <input type="range" id="animSpeed" min="100" max="1500" value="800" style="padding:0;cursor:pointer;" />
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-secondary" id="btnStepBack">⏮</button>
+                        <button class="btn-action" id="btnPlayPause">Play</button>
+                        <button class="btn-secondary" id="btnStepForward">⏭</button>
+                    </div>
+                </div>
+
+                <div class="status-bar" id="statusBar">
+                    <span class="label">Status</span>
+                    <span class="msg" id="statusMsg">Ready</span>
+                    <span class="size-badge" id="sizeBadge">n = 0</span>
+                </div>
+
+                <div class="complexity-box">
+                    <h4>Complexity</h4>
+                    <table class="complexity-table">
+                        <tr><td>Search</td><td>O(log n) avg</td></tr>
+                        <tr><td>Insert</td><td>O(log n) avg</td></tr>
+                        <tr><td>Delete</td><td>O(log n) avg</td></tr>
+                    </table>
+                </div>
+                <div class="hint">💡 Probabilistic multi-level structure for fast search.</div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="canvas-container">
+                <canvas id="mainCanvas"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"><span id="toastMessage"></span></div>
+
+    <script src="../js/core/engine.js"></script>
+    <script src="../js/visualizers/skip-list.js"></script>
+    <script src="../js/core/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            engine.init('mainCanvas');
+            skipListVisualizer.init();
+        });
+    </script>
+</body>
+</html>
