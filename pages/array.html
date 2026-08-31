@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Array · DataViz</title>
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="../css/style.css" />
     <style>
         /* ─── array-specific overrides ─── */
         .sidebar h2 {
@@ -152,12 +152,12 @@
     <!-- ─── NAV ─── -->
     <nav>
         <div class="container nav-content">
-            <a href="/index.html" class="logo">
+            <a href="../index.html" class="logo">
                 <div class="logo-dot"></div>
                 DataViz
             </a>
             <div class="nav-links">
-                <a href="/index.html#structures">Structures</a>
+                <a href="../index.html#structures">Structures</a>
                 <button id="themeToggle" style="margin-left:1rem;">🌙 Dark</button>
             </div>
         </div>
@@ -241,8 +241,10 @@
     <div id="toast" class="toast"><span id="toastMessage"></span></div>
 
     <!-- ─── SCRIPTS ─── -->
-    <script src="../js/engine.js"></script>
+    <script src="../js/core/engine.js"></script>
     <script src="../js/visualizers/array.js"></script>
+    <script src="../js/core/main.js"></script>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             engine.init('mainCanvas');
