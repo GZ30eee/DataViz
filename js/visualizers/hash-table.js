@@ -12,19 +12,25 @@ const hashVisualizer = {
     entryCount: 0,
 
     init() {
-        this.setupButtons();
+        // Initialize table first
         this.reset();
+        this.setupButtons();
         this.startRenderLoop();
         this.updateStatusBar('Ready');
         this.updateSizeBadge();
     },
 
     reset() {
+        // Properly initialize the table based on type
         this.table = new Array(this.size);
         if (this.type === 'chaining') {
-            this.table = this.table.map(() => []);
+            for (let i = 0; i < this.size; i++) {
+                this.table[i] = [];
+            }
         } else {
-            this.table = this.table.map(() => null);
+            for (let i = 0; i < this.size; i++) {
+                this.table[i] = null;
+            }
         }
         this.entryCount = 0;
         this.updateSizeBadge();
@@ -205,6 +211,10 @@ const hashVisualizer = {
     insert(key, val) {
         const idx = this.hash(key);
         if (this.type === 'chaining') {
+            // Ensure bucket exists
+            if (!this.table[idx]) {
+                this.table[idx] = [];
+            }
             const bucket = this.table[idx];
             const existing = bucket.find(item => item.key === key);
             if (existing) {
@@ -217,8 +227,8 @@ const hashVisualizer = {
             let i = 0;
             while (i < this.size) {
                 const pos = (idx + i) % this.size;
-                if (this.table[pos] === null || this.table[pos].key === key) {
-                    if (this.table[pos] === null) this.entryCount++;
+                if (this.table[pos] === null || this.table[pos] === undefined || this.table[pos].key === key) {
+                    if (this.table[pos] === null || this.table[pos] === undefined) this.entryCount++;
                     this.table[pos] = { key, val };
                     return;
                 }
@@ -233,14 +243,14 @@ const hashVisualizer = {
     search(key) {
         const idx = this.hash(key);
         if (this.type === 'chaining') {
-            const bucket = this.table[idx];
+            const bucket = this.table[idx] || [];
             const item = bucket.find(item => item.key === key);
             return item ? item.val : null;
         } else {
             let i = 0;
             while (i < this.size) {
                 const pos = (idx + i) % this.size;
-                if (this.table[pos] === null) return null;
+                if (this.table[pos] === null || this.table[pos] === undefined) return null;
                 if (this.table[pos].key === key) return this.table[pos].val;
                 i++;
             }
@@ -252,7 +262,7 @@ const hashVisualizer = {
     delete(key) {
         const idx = this.hash(key);
         if (this.type === 'chaining') {
-            const bucket = this.table[idx];
+            const bucket = this.table[idx] || [];
             const index = bucket.findIndex(item => item.key === key);
             if (index !== -1) {
                 bucket.splice(index, 1);
@@ -265,7 +275,7 @@ const hashVisualizer = {
             let i = 0;
             while (i < this.size) {
                 const pos = (idx + i) % this.size;
-                if (this.table[pos] === null) return false;
+                if (this.table[pos] === null || this.table[pos] === undefined) return false;
                 if (this.table[pos].key === key) {
                     this.table[pos] = null;
                     this.entryCount--;
@@ -340,7 +350,7 @@ const hashVisualizer = {
             });
 
             if (this.type === 'chaining') {
-                const bucket = this.table[i];
+                const bucket = this.table[i] || [];
                 if (bucket.length > 0) {
                     // Draw linked list nodes to the right
                     let nodeX = x + this.bucketWidth + 10;
